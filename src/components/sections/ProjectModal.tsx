@@ -33,6 +33,12 @@ const TAB_HEADINGS: Record<Tab, { challenge: string; solution: string }> = {
 
 // Static left-column context per tab — short framing text.
 const TAB_CONTEXT: Record<string, Record<Tab, string>> = {
+  'drift-anchor': {
+    overview:       'Most intrusion detection models are only scored on their own benchmark splits. drift-anchor tests what happens when a trained detector is deployed end-to-end on AWS and confronted with traffic from unseen networks.',
+    architecture:   'Restricted to 21 flow features a live Zeek sensor can actually produce, routed through SQS, Lambda, DynamoDB, SNS, and an analyst API — all provisioned via Terraform and OIDC-authenticated GitHub Actions.',
+    implementation: 'Eliminating the 10.4% exact-match leakage (8,541 rows) in UNSW-NB15, validating real Wi-Fi captures to catch silent encrypted-frame drops, and pairing TreeSHAP attribution with PSI drift monitoring.',
+    results:        'In-distribution performance (77.6% detection at 1.09% FAR) contrasted sharply with cross-dataset failure on CSE-CIC-IDS2018 and CTU-13 — motivating per-sensor thresholds and sequential port-scan detection.',
+  },
   'resume-forge': {
     overview:       'Building a production SaaS solo meant every layer — OCR pipeline, ATS algorithm, diffing UI, billing — had to be designed and shipped by one person in 6 months.',
     architecture:   'The decoupled frontend/backend model lets the AI editor and ATS auditor evolve independently. Zustand keeps the UI in sync with live diff previews without prop drilling.',

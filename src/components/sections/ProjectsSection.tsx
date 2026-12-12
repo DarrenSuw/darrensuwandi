@@ -56,7 +56,7 @@ export default function ProjectsSection() {
           <span className="t-label" style={headerReveal(0)}>// Selected Works</span>
           <MaskReveal visible={headerVisible} delay={80}>
             <h2 className="t-display" style={{ fontSize: 'clamp(1.875rem, 3.5vw, 2.75rem)', maxWidth: '20ch' }}>
-              Featured Systems &amp; Builds
+              Featured Engineering Projects
             </h2>
           </MaskReveal>
 

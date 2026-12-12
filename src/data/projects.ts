@@ -20,6 +20,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'drift-anchor',
+    name: 'drift-anchor',
+    status: 'LIVE',
+    category: 'ML · Network Security · AWS',
+    date: 'Oct – Dec 2026',
+    description: 'End-to-end AWS network intrusion detection system — Zeek-aligned XGBoost classifier, Terraform serverless pipeline, PSI drift monitoring, and cross-dataset TreeSHAP evaluation.',
+    stack: ['XGBoost', 'TreeSHAP', 'AWS', 'Terraform', 'Python', 'Zeek', 'Lambda', 'SQS', 'DynamoDB', 'SNS', 'GitHub Actions'],
+    role: 'Solo',
+    repoUrl: 'https://github.com/DarrenSuw/drift-anchor',
+    liveUrl: 'https://darrensuw.github.io/drift-anchor/',
+    previewImage: '/drift-anchor_card.jpeg',
+    stats: [
+      { label: 'UNSW-NB15 Test', value: '77.6% @ 1.09% FAR' },
+      { label: 'Flow Features', value: '21 Zeek-aligned' },
+      { label: 'Cloud Infra', value: 'AWS + Terraform' },
+      { label: 'Test Suite', value: '289 tests' },
+    ],
+    overview: 'drift-anchor is an end-to-end network intrusion detection system on AWS built, deployed, and evaluated on traffic from networks it had never seen. Rather than only reporting benchmark scores on its own training distribution, the project measures where a detection model holds up and where it breaks under real deployment conditions. Includes a static demo page that replays pre-scored flows with model explanations (no AWS calls), a model card, and the full evaluation write-up.',
+    architecture: 'Serverless AWS pipeline defined in Terraform and deployed via GitHub Actions with OIDC: Zeek sensor ingest, SQS queue, Lambda scorer running a Zeek-aligned XGBoost classifier on 21 flow features a live sensor can produce, DynamoDB alerts table, SNS email alerts, and an analyst API. Runs PSI drift monitoring against a site baseline alongside per-sensor alert thresholds and a sequential port-scan detector.',
+    implementation: 'Audited the official UNSW-NB15 train/test split and identified 8,541 exact-match test rows (10.4%) leaked from training; deduplicated and re-split with zero leakage, fixed thresholds and calibration on validation, and scored the held-out test split once. Used TreeSHAP to trace cross-dataset false alarms to training-data gaps, and fixed a parser defect exposed by real Wi-Fi captures that silently dropped encrypted frames by rejecting those captures before publishing. Backed by a 289-test suite.',
+    results: 'Reached 77.6% detection at a 1.09% false alarm rate on the deduplicated UNSW-NB15 held-out test split. Exposed severe domain shift on unseen networks: 1 of 2,234,214 attacks caught on CSE-CIC-IDS2018 and 0.64% of non-DNS/HTTP botnet flows on CTU-13. Per-sensor thresholds cut the false alarm rate from 6.74% to 0.87% on the same flows, and a sequential test covers port scans that the classifier alone missed.',
+  },
+  {
     id: 'adept',
     name: 'Adept',
     status: 'HACKATHON',
@@ -30,7 +53,7 @@ export const projects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'Pydantic v2', 'PostgreSQL 16', 'pgvector', 'Docker', 'Replit', 'RunPod', 'GLM-5.3', 'Gemini', 'MiniLM-L6-v2'],
     role: 'AI & System Engineer · Project Manager · Risk Analyst · Main Pitcher',
     repoUrl: 'https://github.com/DarrenSuw/adept',
-    liveUrl: 'https://adept-my.replit.app/',
+    liveUrl: 'https://adept-ten.vercel.app/',
     previewImage: '/adept_card.jpeg',
     stats: [
       { label: 'Result', value: 'Top 7 Finalist · 213 teams' },

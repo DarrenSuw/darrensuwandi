@@ -12,6 +12,14 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'drift-anchor',
+    projectId: 'drift-anchor',
+    date: 'Oct 2026 - Dec 2026',
+    type: 'project',
+    title: 'drift-anchor',
+    description: 'Built and deployed an end-to-end AWS network intrusion detection pipeline (Zeek, SQS, Lambda, DynamoDB, SNS, Terraform) with a 21-feature XGBoost classifier, PSI drift monitoring, and cross-dataset TreeSHAP evaluation.',
+  },
+  {
     id: 'sdc-hackathon-2026',
     projectId: 'adept',
     date: 'Oct 2026 - Nov 2026',

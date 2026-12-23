@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import MaskReveal from '@/components/ui/MaskReveal';
+import ResearchFigures from './ResearchFigures';
 
 
 const researchStats = [
@@ -131,6 +132,9 @@ export default function ResearchSection() {
               </span>
             </div>
           </div>
+
+          {/* Interactive boundary model + result chart */}
+          <ResearchFigures />
 
           {/* Method cards */}
           <div

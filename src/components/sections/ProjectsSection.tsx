@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from 'react';
 import SectionLabel from '@/components/ui/SectionLabel';
 import ProjectCarousel from './ProjectCarousel';
 import ProjectModal from './ProjectModal';
+import ProjectModels from './ProjectModels';
 import { projects, type Project } from '@/data/projects';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import MaskReveal from '@/components/ui/MaskReveal';
@@ -72,6 +73,11 @@ export default function ProjectsSection() {
             onOpenProject={setOpenProject}
             entranceVisible={carouselVisible}
           />
+        </div>
+
+        {/* Four highlights as hover-reactive 3D models */}
+        <div style={{ marginTop: 'var(--space-8)' }}>
+          <ProjectModels onOpenProject={setOpenProject} />
         </div>
       </div>
 
